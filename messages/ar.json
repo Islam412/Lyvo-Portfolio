@@ -1,0 +1,18 @@
+{
+  "Header": {
+    "about": "عن الشركة",
+    "services": "الخدمات",
+    "team": "الفريق",
+    "sellers": "انضم كبائع",
+    "careers": "الوظائف",
+    "contact": "تواصل معنا",
+    "visitWebsite": "زيارة الموقع",
+    "getApp": "تحميل التطبيق"
+  },
+  "Footer": {
+    "newsletter": "اشترك في النشرة البريدية",
+    "emailPlaceholder": "بريدك الإلكتروني",
+    "subscribe": "اشترك",
+    "rights": "جميع الحقوق محفوظة"
+  }
+}

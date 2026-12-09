@@ -1,0 +1,18 @@
+{
+  "Header": {
+    "about": "About",
+    "services": "Services",
+    "team": "Team",
+    "sellers": "Become a Seller",
+    "careers": "Careers",
+    "contact": "Contact",
+    "visitWebsite": "Visit Website",
+    "getApp": "Get the App"
+  },
+  "Footer": {
+    "newsletter": "Subscribe to our newsletter",
+    "emailPlaceholder": "Your email",
+    "subscribe": "Subscribe",
+    "rights": "All rights reserved"
+  }
+}
