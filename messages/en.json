@@ -4,6 +4,7 @@
     "services": "Services",
     "team": "Team",
     "sellers": "Become a Seller",
+    "careers": "Careers",
     "contact": "Contact",
     "visitWebsite": "Visit Website",
     "getApp": "Get the App"
@@ -39,7 +40,7 @@
     "team_subtitle": "The minds behind Lyvo Shop",
     "team_placeholder_name": "Employee Name",
     "team_placeholder_role": "Job Title"
-  }
+  },
   "About": {
     "title": "About Lyvo Shop",
     "subtitle": "We are redefining the shopping experience in Egypt",

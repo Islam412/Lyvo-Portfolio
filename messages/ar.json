@@ -4,6 +4,7 @@
     "services": "الخدمات",
     "team": "الفريق",
     "sellers": "انضم كبائع",
+    "careers": "الوظائف",
     "contact": "تواصل معنا",
     "visitWebsite": "زيارة الموقع",
     "getApp": "تحميل التطبيق"
@@ -39,8 +40,8 @@
     "team_subtitle": "العقول التي تقف وراء Lyvo Shop",
     "team_placeholder_name": "اسم الموظف",
     "team_placeholder_role": "المسمى الوظيفي"
-  }
-   "About": {
+  },
+  "About": {
     "title": "عن Lyvo Shop",
     "subtitle": "نحن نعيد تعريف تجربة التسوق في مصر",
     "story_title": "قصتنا",
