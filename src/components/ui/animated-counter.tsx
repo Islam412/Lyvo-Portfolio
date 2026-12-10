@@ -10,10 +10,10 @@ interface AnimatedCounterProps {
   suffix?: string;
 }
 
-export function AnimatedCounter({ value, duration = 2, prefix = '', suffix = '' }: AnimatedCounterProps) {
+export function AnimatedCounter({ value, duration = 4, prefix = '', suffix = '' }: AnimatedCounterProps) {
   const [count, setCount] = useState(0);
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   useEffect(() => {
     if (!isInView) return;
@@ -26,15 +26,15 @@ export function AnimatedCounter({ value, duration = 2, prefix = '', suffix = '' 
     const counter = setInterval(() => {
       frame++;
       const progress = frame / totalFrames;
-      // دالة تخفيف (Easing) عشان الحركة تبقى ناعمة
-      const easedProgress = 1 - Math.pow(1 - progress, 3); 
+      // دالة تخفيف (Easing) عشان الحركة تبقى ناعمة جداً
+      const easedProgress = 1 - Math.pow(1 - progress, 4); 
       const current = Math.round(easedProgress * end);
       
       setCount(current);
 
       if (frame === totalFrames) {
         clearInterval(counter);
-        setCount(end); // تأكيد القيمة النهائية
+        setCount(end); 
       }
     }, 1000 / 60);
 
