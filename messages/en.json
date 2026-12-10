@@ -40,4 +40,59 @@
     "team_placeholder_name": "Employee Name",
     "team_placeholder_role": "Job Title"
   }
+  "About": {
+    "title": "About Lyvo Shop",
+    "subtitle": "We are redefining the shopping experience in Egypt",
+    "story_title": "Our Story",
+    "story_desc": "Lyvo Shop was founded in 2025 with a simple goal: to make online shopping easier and more enjoyable for everyone. We started with an idea, and today we have thousands of products and happy customers.",
+    "vision_title": "Our Vision",
+    "vision_desc": "To be the leading shopping platform in Egypt and the Middle East by providing an innovative shopping experience that combines technology and excellent service.",
+    "mission_title": "Our Mission",
+    "mission_desc": "Empowering merchants to reach their customers, and empowering customers to find what they need easily and confidently using the latest e-commerce technologies."
+  },
+  "Services": {
+    "title": "Our Services",
+    "subtitle": "Integrated e-commerce solutions",
+    "marketplace_title": "Marketplace",
+    "marketplace_desc": "A comprehensive platform with thousands of sellers and products in one place.",
+    "live_title": "Live Commerce",
+    "live_desc": "Interactive live shopping with real-time Q&A.",
+    "ar_title": "AR Shopping",
+    "ar_desc": "Try products in your home using Augmented Reality.",
+    "ai_title": "AI Image Search",
+    "ai_desc": "Search for any product by image and let AI find it for you.",
+    "story_title": "Story Commerce",
+    "story_desc": "Shop through product stories and reviews.",
+    "seller_title": "Seller Enablement",
+    "seller_desc": "Advanced tools to help sellers grow and succeed."
+  },
+  "Team": {
+    "title": "Our Team",
+    "subtitle": "The minds behind Lyvo Shop's success",
+    "placeholder_name": "Employee Name",
+    "placeholder_role": "Job Title",
+    "placeholder_bio": "Short bio about the employee"
+  },
+  "Careers": {
+    "title": "Careers",
+    "subtitle": "Join our team and be part of the future",
+    "no_jobs": "No open positions currently. Follow us on LinkedIn.",
+    "apply": "Apply Now"
+  },
+  "Contact": {
+    "title": "Contact Us",
+    "subtitle": "We are here to help you",
+    "name": "Name",
+    "email": "Email",
+    "message": "Your Message",
+    "send": "Send Message",
+    "whatsapp": "WhatsApp",
+    "address": "Giza, Egypt"
+  },
+  "Sellers": {
+    "title": "Become a Seller",
+    "subtitle": "Start selling on Lyvo Shop and reach thousands of customers",
+    "benefits": "Benefits of selling with us",
+    "register": "Register Now"
+  }
 }
