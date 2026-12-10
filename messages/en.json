@@ -18,7 +18,12 @@
     "company_col": "Company",
     "services_col": "Services",
     "back_to_top": "Back to Top",
-    "blog": "Blog"
+    "blog": "Blog",
+    "download_app": "Download the App",
+    "get_it_on": "Get it on",
+    "google_play": "Google Play",
+    "download_on": "Download on",
+    "app_store": "App Store"
   },
   "Home": {
     "badge": "The newest shopping platform in Egypt",
@@ -95,6 +100,10 @@
     "title": "Become a Seller",
     "subtitle": "Start selling on Lyvo Shop and reach thousands of customers",
     "benefits": "Benefits of selling with us",
-    "register": "Register Now"
+    "register": "Register Now",
+    "benefit_1": "Access to thousands of potential customers",
+    "benefit_2": "Easy dashboard to manage your products",
+    "benefit_3": "24/7 technical support",
+    "benefit_4": "Secure and fast payment solutions"
   }
 }
