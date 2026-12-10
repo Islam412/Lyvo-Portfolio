@@ -57,7 +57,7 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.55 0.2 260); 
+  --primary: oklch(0.55 0.2 260);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -73,24 +73,24 @@
 }
 
 .dark {
-  --background: oklch(0.13 0.02 260); /* أزرق داكن جداً (Midnight) */
+  --background: oklch(0.22 0.03 260);
   --foreground: oklch(0.98 0 0);
-  --card: oklch(0.16 0.02 260); /* كروت أفتح شوية من الخلفية */
+  --card: oklch(0.27 0.04 260);
   --card-foreground: oklch(0.98 0 0);
-  --popover: oklch(0.16 0.02 260);
+  --popover: oklch(0.27 0.04 260);
   --popover-foreground: oklch(0.98 0 0);
-  --primary: oklch(0.65 0.25 260); /* بنفسجي/أزرق مشرق */
+  --primary: oklch(0.7 0.22 260);
   --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.22 0.03 260);
+  --secondary: oklch(0.3 0.04 260);
   --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.22 0.03 260);
-  --muted-foreground: oklch(0.7 0 0);
-  --accent: oklch(0.22 0.03 260);
+  --muted: oklch(0.3 0.04 260);
+  --muted-foreground: oklch(0.8 0 0);
+  --accent: oklch(0.3 0.04 260);
   --accent-foreground: oklch(0.98 0 0);
   --destructive: oklch(0.7 0.2 25);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.65 0.25 260);
+  --border: oklch(1 0 0 / 15%);
+  --input: oklch(1 0 0 / 20%);
+  --ring: oklch(0.7 0.22 260);
 }
 
 @layer base {

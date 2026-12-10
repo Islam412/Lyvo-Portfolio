@@ -4,6 +4,7 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Mail, MessageCircle, ArrowUp, Apple, Play } from 'lucide-react';
+import Image from 'next/image'; // استيراد مكون الصورة
 
 // أيقونات سوشيال ميديا يدوية (SVG)
 const LinkedInIcon = () => (
@@ -28,14 +29,21 @@ export function Footer() {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[400px] bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid gap-12 lg:grid-cols-12">
+          
           <div className="lg:col-span-4 space-y-6">
-            <Link href="/" className="flex items-center gap-2 text-2xl font-bold">
-              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-blue-600 text-white shadow-lg shadow-primary/30">
-                L
-              </div>
-              <span className="bg-gradient-to-r from-foreground to-foreground/60 bg-clip-text text-transparent">Lyvo Shop</span>
+            {/* اللوجو */}
+            <Link href="/" className="flex items-center gap-2">
+              <Image 
+                src="/logo.png" 
+                alt="Lyvo Shop Logo" 
+                width={140} 
+                height={45} 
+                className="w-28 h-auto object-contain" 
+              />
             </Link>
+            
             <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">{t('company_desc')}</p>
+            
             <div className="flex items-center gap-3 pt-2">
               <a href="#" className="p-2 rounded-full bg-white/5 hover:bg-[#0077b5]/20 hover:text-[#0077b5] transition-all"><LinkedInIcon /></a>
               <a href="#" className="p-2 rounded-full bg-white/5 hover:bg-[#E1306C]/20 hover:text-[#E1306C] transition-all"><InstagramIcon /></a>
@@ -43,6 +51,7 @@ export function Footer() {
               <a href="#" className="p-2 rounded-full bg-white/5 hover:bg-white/20 hover:text-white transition-all"><TikTokIcon /></a>
             </div>
           </div>
+
           <div className="lg:col-span-2">
             <h4 className="mb-6 text-sm font-bold uppercase tracking-wider">{t('company_col')}</h4>
             <ul className="space-y-4 text-sm text-muted-foreground">
@@ -51,6 +60,7 @@ export function Footer() {
               <li><Link href="/blog" className="hover:text-primary transition-colors">{t('blog')}</Link></li>
             </ul>
           </div>
+
           <div className="lg:col-span-2">
             <h4 className="mb-6 text-sm font-bold uppercase tracking-wider">{t('services_col')}</h4>
             <ul className="space-y-4 text-sm text-muted-foreground">
@@ -59,6 +69,7 @@ export function Footer() {
               <li><Link href="/contact" className="hover:text-primary transition-colors">{th('contact')}</Link></li>
             </ul>
           </div>
+
           <div className="lg:col-span-4 space-y-8">
             <div>
               <h4 className="mb-4 text-sm font-bold uppercase tracking-wider">حمل التطبيق</h4>
@@ -82,6 +93,7 @@ export function Footer() {
             </div>
           </div>
         </div>
+        
         <div className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 md:flex-row">
           <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Lyvo Shop. {t('rights')}</p>
           <a href="#top" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">{t('back_to_top')} <ArrowUp className="h-4 w-4" /></a>

@@ -1,4 +1,3 @@
-// src/app/[locale]/about/about-client.tsx
 'use client';
 
 import { useTranslations } from 'next-intl';
@@ -16,8 +15,8 @@ export default function AboutClient() {
         transition={{ duration: 0.6 }}
         className="text-center mb-20"
       >
-        <h1 className="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">{t('title')}</h1>
-        <p className="text-xl text-gray-500 dark:text-zinc-400 max-w-2xl mx-auto">{t('subtitle')}</p>
+        <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6">{t('title')}</h1>
+        <p className="text-xl text-muted-foreground max-w-2xl mx-auto">{t('subtitle')}</p>
       </motion.div>
 
       <div className="grid md:grid-cols-3 gap-8">
@@ -32,13 +31,13 @@ export default function AboutClient() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.2, duration: 0.6 }}
-            className="bg-white dark:bg-zinc-900 p-10 rounded-3xl shadow-sm border border-gray-100 dark:border-zinc-800"
+            className="bg-card p-10 rounded-3xl shadow-sm border border-border"
           >
             <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary mb-6">
               <item.icon className="h-7 w-7" />
             </div>
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">{item.title}</h2>
-            <p className="text-gray-500 dark:text-zinc-400 leading-relaxed">{item.desc}</p>
+            <h2 className="text-2xl font-bold text-foreground mb-4">{item.title}</h2>
+            <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
           </motion.div>
         ))}
       </div>
