@@ -4,7 +4,6 @@
     "services": "Services",
     "team": "Team",
     "sellers": "Become a Seller",
-    "careers": "Careers",
     "contact": "Contact",
     "visitWebsite": "Visit Website",
     "getApp": "Get the App"
@@ -13,6 +12,32 @@
     "newsletter": "Subscribe to our newsletter",
     "emailPlaceholder": "Your email",
     "subscribe": "Subscribe",
-    "rights": "All rights reserved"
+    "rights": "All rights reserved",
+    "company_desc": "An e-commerce platform in Egypt. We offer a unique shopping experience with Live Commerce and AR Shopping.",
+    "company_col": "Company",
+    "services_col": "Services",
+    "back_to_top": "Back to Top"
+  },
+  "Home": {
+    "badge": "The newest shopping platform in Egypt",
+    "hero_title_1": "Shopping experience.",
+    "hero_title_2": "Simply.",
+    "hero_desc": "Discover thousands of products, shop smart with Live Commerce, and enjoy fast delivery across Egypt.",
+    "products": "Products Available",
+    "categories": "Shopping Categories",
+    "founded": "Founded in",
+    "delivery": "Delivery Across Egypt",
+    "services_title": "Our Services",
+    "services_subtitle": "Innovative shopping solutions for your needs",
+    "service_1_title": "Marketplace",
+    "service_1_desc": "E-commerce platform with thousands of sellers and products.",
+    "service_2_title": "Live Commerce",
+    "service_2_desc": "Live shopping with real-time interaction.",
+    "service_3_title": "AR Shopping",
+    "service_3_desc": "Try products in your home using Augmented Reality.",
+    "team_title": "Meet Our Team",
+    "team_subtitle": "The minds behind Lyvo Shop",
+    "team_placeholder_name": "Employee Name",
+    "team_placeholder_role": "Job Title"
   }
 }

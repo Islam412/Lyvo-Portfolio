@@ -26,8 +26,9 @@ export default async function LocaleLayout({
       lang={locale}
       dir={dir}
       suppressHydrationWarning
+      className="scroll-smooth"
     >
-      <body id="top">
+      <body id="top" className="antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -35,7 +36,7 @@ export default async function LocaleLayout({
           disableTransitionOnChange
         >
           <NextIntlClientProvider>
-            <div className="flex min-h-screen flex-col">
+            <div className="flex min-h-screen flex-col bg-background text-foreground">
               <Header />
               <main className="flex-1">{children}</main>
               <Footer />

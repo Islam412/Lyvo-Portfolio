@@ -4,7 +4,6 @@
     "services": "الخدمات",
     "team": "الفريق",
     "sellers": "انضم كبائع",
-    "careers": "الوظائف",
     "contact": "تواصل معنا",
     "visitWebsite": "زيارة الموقع",
     "getApp": "تحميل التطبيق"
@@ -13,6 +12,32 @@
     "newsletter": "اشترك في النشرة البريدية",
     "emailPlaceholder": "بريدك الإلكتروني",
     "subscribe": "اشترك",
-    "rights": "جميع الحقوق محفوظة"
+    "rights": "جميع الحقوق محفوظة",
+    "company_desc": "منصة تسوق إلكتروني في مصر. نقدم تجربة شراء فريدة مع Live Commerce و AR Shopping.",
+    "company_col": "الشركة",
+    "services_col": "الخدمات",
+    "back_to_top": "العودة للأعلى"
+  },
+  "Home": {
+    "badge": "منصة التسوق الأحدث في مصر",
+    "hero_title_1": "تجربة تسوق.",
+    "hero_title_2": "بكل بساطة.",
+    "hero_desc": "اكتشف آلاف المنتجات، تسوق بذكاء مع Live Commerce، واستمتع بتوصيل سريع لكل مصر.",
+    "products": "منتج متاح",
+    "categories": "قسم تسوق",
+    "founded": "تأسست",
+    "delivery": "توصيل لكل مصر",
+    "services_title": "خدماتنا",
+    "services_subtitle": "حلول تسوق مبتكرة تلبي احتياجاتك",
+    "service_1_title": "Marketplace",
+    "service_1_desc": "منصة تسوق إلكتروني تضم آلاف البائعين والمنتجات.",
+    "service_2_title": "Live Commerce",
+    "service_2_desc": "تسوق مباشر مع البث المباشر وتفاعل لحظي.",
+    "service_3_title": "AR Shopping",
+    "service_3_desc": "جرب المنتجات في منزلك باستخدام الواقع المعزز.",
+    "team_title": "تعرف على فريقنا",
+    "team_subtitle": "العقول التي تقف وراء Lyvo Shop",
+    "team_placeholder_name": "اسم الموظف",
+    "team_placeholder_role": "المسمى الوظيفي"
   }
 }

@@ -1,5 +1,9 @@
+// src/components/footer.tsx
+'use client';
+
 import { useTranslations } from 'next-intl';
 import { Mail, MessageCircle, Briefcase, ArrowUp } from 'lucide-react';
+import { Link } from '@/i18n/navigation';
 
 export function Footer() {
   const t = useTranslations('Footer');
@@ -14,7 +18,7 @@ export function Footer() {
           <div className="lg:col-span-2">
             <h3 className="mb-4 text-2xl font-bold text-primary">Lyvo Shop</h3>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
-              منصة تسوق إلكتروني في مصر. نقدم تجربة شراء فريدة مع Live Commerce و AR Shopping.
+              {t('company_desc')}
             </p>
             <div className="mt-6 flex items-center gap-4">
               <a href="mailto:info@lyvoeg.com" className="text-muted-foreground hover:text-primary transition-colors">
@@ -31,20 +35,20 @@ export function Footer() {
 
           {/* Links */}
           <div>
-            <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider">الشركة</h4>
+            <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider">{t('company_col')}</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
-              <li><a href="/about" className="hover:text-primary transition-colors">عن الشركة</a></li>
-              <li><a href="/careers" className="hover:text-primary transition-colors">الوظائف</a></li>
-              <li><a href="/blog" className="hover:text-primary transition-colors">المدونة</a></li>
+              <li><Link href="/about" className="hover:text-primary transition-colors">{useTranslations('Header')('about')}</Link></li>
+              <li><Link href="/careers" className="hover:text-primary transition-colors">{useTranslations('Header')('careers')}</Link></li>
+              <li><Link href="/blog" className="hover:text-primary transition-colors">{useTranslations('Header')('blog')}</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider">الخدمات</h4>
+            <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider">{t('services_col')}</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
-              <li><a href="/sellers" className="hover:text-primary transition-colors">انضم كبائع</a></li>
-              <li><a href="/services" className="hover:text-primary transition-colors">Live Commerce</a></li>
-              <li><a href="/contact" className="hover:text-primary transition-colors">تواصل معنا</a></li>
+              <li><Link href="/sellers" className="hover:text-primary transition-colors">{useTranslations('Header')('sellers')}</Link></li>
+              <li><Link href="/services" className="hover:text-primary transition-colors">{useTranslations('Header')('services')}</Link></li>
+              <li><Link href="/contact" className="hover:text-primary transition-colors">{useTranslations('Header')('contact')}</Link></li>
             </ul>
           </div>
 
@@ -73,7 +77,7 @@ export function Footer() {
             href="#top"
             className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
           >
-            العودة للأعلى <ArrowUp className="h-4 w-4" />
+            {t('back_to_top')} <ArrowUp className="h-4 w-4" />
           </a>
         </div>
       </div>
