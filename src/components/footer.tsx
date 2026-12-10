@@ -1,4 +1,3 @@
-// src/components/footer.tsx
 'use client';
 
 import { useTranslations } from 'next-intl';
@@ -7,6 +6,7 @@ import { Link } from '@/i18n/navigation';
 
 export function Footer() {
   const t = useTranslations('Footer');
+  const th = useTranslations('Header');
 
   return (
     <footer className="relative border-t bg-muted/20 pt-16 pb-8 overflow-hidden">
@@ -37,18 +37,18 @@ export function Footer() {
           <div>
             <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider">{t('company_col')}</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
-              <li><Link href="/about" className="hover:text-primary transition-colors">{useTranslations('Header')('about')}</Link></li>
-              <li><Link href="/careers" className="hover:text-primary transition-colors">{useTranslations('Header')('careers')}</Link></li>
-              <li><Link href="/blog" className="hover:text-primary transition-colors">{useTranslations('Header')('blog')}</Link></li>
+              <li><Link href="/about" className="hover:text-primary transition-colors">{th('about')}</Link></li>
+              <li><Link href="/careers" className="hover:text-primary transition-colors">{th('careers')}</Link></li>
+              <li><Link href="/blog" className="hover:text-primary transition-colors">{t('blog')}</Link></li>
             </ul>
           </div>
 
           <div>
             <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider">{t('services_col')}</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
-              <li><Link href="/sellers" className="hover:text-primary transition-colors">{useTranslations('Header')('sellers')}</Link></li>
-              <li><Link href="/services" className="hover:text-primary transition-colors">{useTranslations('Header')('services')}</Link></li>
-              <li><Link href="/contact" className="hover:text-primary transition-colors">{useTranslations('Header')('contact')}</Link></li>
+              <li><Link href="/sellers" className="hover:text-primary transition-colors">{th('sellers')}</Link></li>
+              <li><Link href="/services" className="hover:text-primary transition-colors">{th('services')}</Link></li>
+              <li><Link href="/contact" className="hover:text-primary transition-colors">{th('contact')}</Link></li>
             </ul>
           </div>
 
