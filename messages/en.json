@@ -20,9 +20,9 @@
     "back_to_top": "Back to Top",
     "blog": "Blog",
     "download_app": "Download the App",
-    "get_it_on": "Get it on",
+    "get_it_on": "GET IT ON",
     "google_play": "Google Play",
-    "download_on": "Download on",
+    "download_on": "DOWNLOAD ON",
     "app_store": "App Store"
   },
   "Home": {
@@ -44,8 +44,8 @@
     "service_3_desc": "Try products in your home using Augmented Reality.",
     "team_title": "Meet Our Team",
     "team_subtitle": "The minds behind Lyvo Shop",
-    "team_placeholder_name": "Employee Name",
-    "team_placeholder_role": "Job Title"
+    "team_placeholder_name": "Employee Name (Coming Soon)",
+    "team_placeholder_role": "Job Title (Coming Soon)"
   },
   "About": {
     "title": "About Lyvo Shop",
@@ -76,8 +76,8 @@
   "Team": {
     "title": "Our Team",
     "subtitle": "The minds behind Lyvo Shop's success",
-    "placeholder_name": "Employee Name",
-    "placeholder_role": "Job Title",
+    "placeholder_name": "Employee Name (Coming Soon)",
+    "placeholder_role": "Job Title (Coming Soon)",
     "placeholder_bio": "Short bio about the employee"
   },
   "Careers": {

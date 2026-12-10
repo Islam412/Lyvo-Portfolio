@@ -44,11 +44,11 @@
     "service_3_desc": "جرب المنتجات في منزلك باستخدام الواقع المعزز.",
     "team_title": "تعرف على فريقنا",
     "team_subtitle": "العقول التي تقف وراء Lyvo Shop",
-    "team_placeholder_name": "اسم الموظف",
-    "team_placeholder_role": "المسمى الوظيفي"
+    "team_placeholder_name": "اسم الموظف (قريباً)",
+    "team_placeholder_role": "المسمى الوظيفي (قريباً)"
   },
   "About": {
-    "title": "عن Lyvo Shop",
+    "title": "عن ليفو شوب",
     "subtitle": "نحن نعيد تعريف تجربة التسوق في مصر",
     "story_title": "قصتنا",
     "story_desc": "تأسست Lyvo Shop في عام 2025 بهدف بسيط: جعل التسوق الإلكتروني أسهل وأكثر متعة للجميع. بدأنا بفكرة، واليوم لدينا آلاف المنتجات وآلاف العملاء السعداء.",
@@ -76,8 +76,8 @@
   "Team": {
     "title": "فريقنا",
     "subtitle": "العقول التي تقف وراء نجاح Lyvo Shop",
-    "placeholder_name": "اسم الموظف",
-    "placeholder_role": "المسمى الوظيفي",
+    "placeholder_name": "اسم الموظف (قريباً)",
+    "placeholder_role": "المسمى الوظيفي (قريباً)",
     "placeholder_bio": "نبذة مختصرة عن الموظف"
   },
   "Careers": {
