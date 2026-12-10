@@ -6,7 +6,7 @@ import { ThemeToggle } from './theme-toggle';
 import { LanguageSwitcher } from './language-switcher';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
+import Image from 'next/image'; // استيراد مكون الصورة
 
 export function Header() {
   const t = useTranslations('Header');
@@ -21,16 +21,18 @@ export function Header() {
       <div className="container mx-auto flex h-20 items-center justify-between px-6">
         
         {/* اللوجو */}
-        <Link href="/" className="flex items-center gap-2 text-2xl font-bold group">
-          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-blue-600 text-white shadow-lg shadow-primary/30 transition-transform group-hover:scale-110">
-            <Sparkles className="h-5 w-5" /> {/* يمكنك استبدالها بصورة اللوجو */}
-          </div>
-          <span className="bg-gradient-to-r from-foreground to-foreground/60 bg-clip-text text-transparent tracking-tight">
-            Lyvo Shop
-          </span>
+        <Link href="/" className="flex items-center gap-2 group">
+          <Image 
+            src="/logo.png" 
+            alt="Lyvo Shop Logo" 
+            width={120} 
+            height={40} 
+            className="w-24 h-auto object-contain transition-transform group-hover:scale-105" 
+            priority // لتحميل الصورة بسرعة
+          />
         </Link>
 
-        {/* الروابط */}
+        {/* روابط التنقل */}
         <nav className="hidden items-center gap-8 md:flex">
           {['about', 'services', 'team', 'sellers', 'contact'].map((item) => (
             <Link key={item} href={`/${item}`} className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary relative group">
