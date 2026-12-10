@@ -26,6 +26,10 @@ export default function HomeClient() {
       {/* Hero Section */}
       <section className="relative flex min-h-[95vh] items-center justify-center overflow-hidden pt-20">
         
+        {/* خلفية شبكية (Grid Pattern) - لمسة تكنولوجية */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none dark:bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)]" />
+
+        {/* خلفيات متحركة (Blur Blobs) */}
         <motion.div 
           animate={{ x: [0, 60, 0], y: [0, -60, 0], scale: [1, 1.1, 1] }} 
           transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}

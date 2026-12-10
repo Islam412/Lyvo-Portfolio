@@ -19,11 +19,17 @@ export function Header() {
     >
       <div className="container mx-auto flex h-20 items-center justify-between px-6">
         
-        <Link href="/" className="flex items-center gap-2 text-2xl font-bold text-gray-900 dark:text-white">
-          <span className="bg-primary text-primary-foreground px-2.5 py-1 rounded-xl text-lg">L</span>
-          Lyvo Shop
+        {/* اللوجو المحسن */}
+        <Link href="/" className="flex items-center gap-2 text-2xl font-bold">
+          <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-blue-600 text-white shadow-lg shadow-primary/30">
+            L
+          </span>
+          <span className="bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-zinc-400 bg-clip-text text-transparent">
+            Lyvo Shop
+          </span>
         </Link>
 
+        {/* روابط التنقل */}
         <nav className="hidden items-center gap-8 md:flex">
           {['about', 'services', 'team', 'sellers', 'contact'].map((item) => (
             <Link key={item} href={`/${item}`} className="text-sm font-medium text-gray-500 transition-colors hover:text-primary dark:text-gray-400">
@@ -32,6 +38,7 @@ export function Header() {
           ))}
         </nav>
 
+        {/* الأزرار والأدوات */}
         <div className="flex items-center gap-4">
           <LanguageSwitcher />
           <ThemeToggle />
