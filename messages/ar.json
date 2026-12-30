@@ -376,7 +376,8 @@
         "contact": "التواصل والخريطة",
         "apps": "التطبيقات والروابط الخارجية",
         "social": "السوشيال ميديا",
-        "announcement": "شريط الإعلان أعلى الموقع"
+        "announcement": "شريط الإعلان أعلى الموقع",
+        "credits": "الفوتر — الحقوق والمطورون"
       },
       "fields": {
         "brandName": "اسم البراند",
@@ -399,7 +400,17 @@
         "socialTiktok": "TikTok",
         "announcementEnabled": "تشغيل شريط الإعلان",
         "announcementTextAr": "نص الإعلان (عربي)",
-        "announcementTextEn": "نص الإعلان (إنجليزي)"
+        "announcementTextEn": "نص الإعلان (إنجليزي)",
+        "copyrightTextAr": "نص الحقوق (عربي)",
+        "copyrightTextEn": "نص الحقوق (إنجليزي)",
+        "developersTitleAr": "عنوان المطورين (عربي)",
+        "developersTitleEn": "عنوان المطورين (إنجليزي)",
+        "developer1NameAr": "اسم المطور الأول (عربي)",
+        "developer1NameEn": "اسم المطور الأول (إنجليزي)",
+        "developer1Url": "لينك المطور الأول",
+        "developer2NameAr": "اسم المطور الثاني (عربي)",
+        "developer2NameEn": "اسم المطور الثاني (إنجليزي)",
+        "developer2Url": "لينك المطور الثاني"
       }
     },
     "settings": {

@@ -1,7 +1,7 @@
 // src/components/footer.tsx
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Mail, MessageCircle, ArrowUp, Apple, Play } from 'lucide-react';
 import Image from 'next/image'; // استيراد مكون الصورة
@@ -24,7 +24,18 @@ const TikTokIcon = () => (
 export function Footer() {
   const t = useTranslations('Footer');
   const th = useTranslations('Header');
+  const locale = useLocale();
   const config = useSiteConfig();
+
+  const isAr = locale === 'ar';
+  const copyright = isAr ? config.copyrightTextAr : config.copyrightTextEn;
+  const developersTitle = isAr ? config.developersTitleAr : config.developersTitleEn;
+  const dev1Name = isAr ? config.developer1NameAr : config.developer1NameEn;
+  const dev2Name = isAr ? config.developer2NameAr : config.developer2NameEn;
+  const developers = [
+    { name: dev1Name, url: config.developer1Url },
+    { name: dev2Name, url: config.developer2Url },
+  ].filter((dev) => dev.name);
 
   return (
     <footer className="relative border-t border-white/5 bg-background pt-20 pb-8 overflow-hidden">
@@ -101,7 +112,33 @@ export function Footer() {
         </div>
         
         <div className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 md:flex-row">
-          <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} {config.brandName}. {t('rights')}</p>
+          <div className="flex flex-col items-center gap-2 text-center md:items-start md:text-start">
+            <p className="text-sm text-muted-foreground">
+              © {new Date().getFullYear()} {copyright || t('rights')}
+            </p>
+            {developers.length > 0 ? (
+              <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-muted-foreground md:justify-start">
+                <span>{developersTitle}:</span>
+                {developers.map((dev, index) => (
+                  <span key={dev.url + dev.name} className="inline-flex items-center gap-2">
+                    {index > 0 ? <span className="text-muted-foreground/50">·</span> : null}
+                    {dev.url ? (
+                      <a
+                        href={dev.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-foreground/80 underline-offset-4 transition-colors hover:text-primary hover:underline"
+                      >
+                        {dev.name}
+                      </a>
+                    ) : (
+                      <span>{dev.name}</span>
+                    )}
+                  </span>
+                ))}
+              </p>
+            ) : null}
+          </div>
           <a href="#top" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">{t('back_to_top')} <ArrowUp className="h-4 w-4" /></a>
         </div>
       </div>

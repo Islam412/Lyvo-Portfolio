@@ -376,7 +376,8 @@
         "contact": "Contact & map",
         "apps": "Apps & external links",
         "social": "Social media",
-        "announcement": "Top announcement bar"
+        "announcement": "Top announcement bar",
+        "credits": "Footer — copyright & developers"
       },
       "fields": {
         "brandName": "Brand name",
@@ -399,7 +400,17 @@
         "socialTiktok": "TikTok",
         "announcementEnabled": "Enable announcement bar",
         "announcementTextAr": "Announcement text (Arabic)",
-        "announcementTextEn": "Announcement text (English)"
+        "announcementTextEn": "Announcement text (English)",
+        "copyrightTextAr": "Copyright text (Arabic)",
+        "copyrightTextEn": "Copyright text (English)",
+        "developersTitleAr": "Developers title (Arabic)",
+        "developersTitleEn": "Developers title (English)",
+        "developer1NameAr": "Developer 1 name (Arabic)",
+        "developer1NameEn": "Developer 1 name (English)",
+        "developer1Url": "Developer 1 link",
+        "developer2NameAr": "Developer 2 name (Arabic)",
+        "developer2NameEn": "Developer 2 name (English)",
+        "developer2Url": "Developer 2 link"
       }
     },
     "settings": {

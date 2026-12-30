@@ -20,6 +20,16 @@ export type SiteConfig = {
   heroPrimaryCtaUrl: string;
   linkedinCareersUrl: string;
   sellerRegisterUrl: string;
+  copyrightTextAr: string;
+  copyrightTextEn: string;
+  developersTitleAr: string;
+  developersTitleEn: string;
+  developer1NameAr: string;
+  developer1NameEn: string;
+  developer1Url: string;
+  developer2NameAr: string;
+  developer2NameEn: string;
+  developer2Url: string;
 };
 
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
@@ -45,6 +55,16 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   heroPrimaryCtaUrl: 'https://www.lyvoeg.com',
   linkedinCareersUrl: 'https://www.linkedin.com',
   sellerRegisterUrl: '#',
+  copyrightTextAr: 'جميع الحقوق محفوظة @ليفو',
+  copyrightTextEn: 'All rights reserved @Lyvo',
+  developersTitleAr: 'تم التطوير بواسطة',
+  developersTitleEn: 'Developed by',
+  developer1NameAr: 'مهندس اسلام حمدى',
+  developer1NameEn: 'Eng. Islam Hamdy',
+  developer1Url: 'https://islam-portfolio-phi.vercel.app/',
+  developer2NameAr: 'مهندس احمد السيد',
+  developer2NameEn: 'Eng. Ahmed El-Sayed',
+  developer2Url: 'https://github.com/AhmedElsayed271',
 };
 
 export const SITE_CONFIG_KEY = 'site_config';

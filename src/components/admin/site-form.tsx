@@ -54,6 +54,21 @@ const GROUPS: Array<{ titleKey: string; fields: Array<{ key: keyof SiteConfig; l
       { key: 'announcementTextEn', labelKey: 'announcementTextEn', type: 'textarea' },
     ],
   },
+  {
+    titleKey: 'credits',
+    fields: [
+      { key: 'copyrightTextAr', labelKey: 'copyrightTextAr' },
+      { key: 'copyrightTextEn', labelKey: 'copyrightTextEn' },
+      { key: 'developersTitleAr', labelKey: 'developersTitleAr' },
+      { key: 'developersTitleEn', labelKey: 'developersTitleEn' },
+      { key: 'developer1NameAr', labelKey: 'developer1NameAr' },
+      { key: 'developer1NameEn', labelKey: 'developer1NameEn' },
+      { key: 'developer1Url', labelKey: 'developer1Url' },
+      { key: 'developer2NameAr', labelKey: 'developer2NameAr' },
+      { key: 'developer2NameEn', labelKey: 'developer2NameEn' },
+      { key: 'developer2Url', labelKey: 'developer2Url' },
+    ],
+  },
 ];
 
 export function SiteForm({ initial, canWrite }: { initial: SiteConfig; canWrite: boolean }) {
