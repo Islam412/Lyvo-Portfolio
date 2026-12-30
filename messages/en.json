@@ -371,7 +371,9 @@
       "tooLarge": "Image is larger than 5MB",
       "error": "Could not upload the image, please try again",
       "remove": "Remove image",
-      "hint": "Paste an image URL or upload an image from your device (max 5MB)"
+      "changeImage": "Change image",
+      "orUrl": "Or image URL (optional)",
+      "hint": "Click to choose an image from your device (max 5MB)"
     },
     "site": {
       "title": "Site & Contact Details",
