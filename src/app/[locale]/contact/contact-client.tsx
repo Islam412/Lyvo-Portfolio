@@ -1,15 +1,18 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import { motion } from 'framer-motion';
 import { Mail, MessageCircle, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useSiteConfig } from '@/components/site-config-provider';
 
 export default function ContactClient() {
   const t = useTranslations('Contact');
+  const locale = useLocale();
+  const config = useSiteConfig();
 
-  // ضع رابط الخريطة (Embed URL) هنا
-  const mapSrc = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13812.884152636237!2d31.20885145!3d30.0130557!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145846dcd5e4db83%3A0x6b2d8e9c3b3c1c0!2sGiza%2C%20Giza%20Governorate%2C%20Egypt!5e0!3m2!1sen!2seg!4v1633000000000!5m2!1sen!2seg";
+  const mapSrc = config.mapEmbedUrl;
+  const address = locale === 'ar' ? config.addressAr : config.addressEn;
 
   return (
     <div className="container mx-auto px-6 py-24">
@@ -25,7 +28,7 @@ export default function ContactClient() {
             <div className="bg-primary/10 p-3 rounded-xl text-primary"><Mail className="h-6 w-6" /></div>
             <div>
               <p className="font-semibold text-foreground">{t('email')}</p>
-              <a href="mailto:info@lyvoeg.com" className="text-muted-foreground hover:text-primary">info@lyvoeg.com</a>
+              <a href={`mailto:${config.contactEmail}`} className="text-muted-foreground hover:text-primary">{config.contactEmail}</a>
             </div>
           </div>
 
@@ -33,7 +36,7 @@ export default function ContactClient() {
             <div className="bg-primary/10 p-3 rounded-xl text-primary"><MessageCircle className="h-6 w-6" /></div>
             <div>
               <p className="font-semibold text-foreground">{t('whatsapp')}</p>
-              <a href="https://wa.me/201111004406" target="_blank" className="text-muted-foreground hover:text-primary">+20 111 100 4406</a>
+              <a href={`https://wa.me/${config.whatsappNumber.replace(/\D/g, '')}`} target="_blank" className="text-muted-foreground hover:text-primary">{config.contactPhone}</a>
             </div>
           </div>
 
@@ -41,7 +44,7 @@ export default function ContactClient() {
             <div className="bg-primary/10 p-3 rounded-xl text-primary"><MapPin className="h-6 w-6" /></div>
             <div>
               <p className="font-semibold text-foreground">{t('address')}</p>
-              <p className="text-muted-foreground">Giza, Egypt</p>
+              <p className="text-muted-foreground">{address}</p>
             </div>
           </div>
 

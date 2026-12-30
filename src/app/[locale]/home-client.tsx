@@ -1,22 +1,28 @@
 // src/app/[locale]/home-client.tsx
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Smartphone, Sparkles, ShoppingBag, Video, Glasses, Users } from 'lucide-react';
 import { motion } from 'framer-motion';
+import type { Variants } from 'framer-motion';
 import { AnimatedCounter } from '@/components/ui/animated-counter';
+import { Link } from '@/i18n/navigation';
+import { useSiteConfig } from '@/components/site-config-provider';
+import type { TeamMemberDTO } from '@/lib/team';
 
-export default function HomeClient() {
+export default function HomeClient({ members = [] }: { members?: TeamMemberDTO[] }) {
   const t = useTranslations('Header');
   const th = useTranslations('Home');
+  const locale = useLocale();
+  const config = useSiteConfig();
 
-  const fadeUp = {
+  const fadeUp: Variants = {
     hidden: { opacity: 0, y: 60 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: 'easeInOut' } }
   };
 
-  const staggerContainer = {
+  const staggerContainer: Variants = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { staggerChildren: 0.2, delayChildren: 0.1 } }
   };
@@ -103,12 +109,12 @@ export default function HomeClient() {
               animate={{ y: [0, -5, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             >
-              <Button size="lg" className="h-14 px-10 text-lg rounded-full bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-300 w-full sm:w-auto shadow-xl shadow-primary/25 group hover:scale-105" render={<a href="https://www.lyvoeg.com" target="_blank" rel="noopener noreferrer" />} nativeButton={false}>
+              <Button size="lg" className="h-14 px-10 text-lg rounded-full bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-300 w-full sm:w-auto shadow-xl shadow-primary/25 group hover:scale-105" render={<a href={config.heroPrimaryCtaUrl || config.websiteUrl || '#'} target="_blank" rel="noopener noreferrer" />} nativeButton={false}>
                 {t('visitWebsite')} <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-2" />
               </Button>
             </motion.div>
             
-            <Button size="lg" variant="outline" className="h-14 px-10 text-lg rounded-full border-border hover:bg-accent transition-all duration-300 w-full sm:w-auto hover:scale-105">
+            <Button size="lg" variant="outline" className="h-14 px-10 text-lg rounded-full border-border hover:bg-accent transition-all duration-300 w-full sm:w-auto hover:scale-105" render={<a href={config.appGooglePlayUrl || '#'} target="_blank" rel="noopener noreferrer" />} nativeButton={false}>
               <Smartphone className="mr-2 h-5 w-5" />
               {t('getApp')}
             </Button>
@@ -208,18 +214,46 @@ export default function HomeClient() {
             variants={staggerContainer}
             className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8"
           >
-            {[1, 2, 3, 4].map((member, i) => (
-              <motion.div 
-                key={i} 
-                variants={fadeUp} 
+            {(members.length > 0
+              ? members.slice(0, 4)
+              : [null, null, null, null]
+            ).map((member, i) => (
+              <motion.div
+                key={member?.id ?? i}
+                variants={fadeUp}
                 whileHover={{ y: -10, scale: 1.05 }}
                 className="group relative overflow-hidden rounded-3xl bg-card p-6 shadow-sm border border-border"
               >
-                <div className="relative mb-6 aspect-square overflow-hidden rounded-2xl bg-muted">
-                   <Users className="absolute inset-0 m-auto h-16 w-16 text-muted-foreground/30 transition-transform duration-500 group-hover:scale-110" />
-                </div>
-                <h4 className="text-xl font-bold text-foreground">{th('team_placeholder_name')}</h4>
-                <p className="text-primary font-medium">{th('team_placeholder_role')}</p>
+                {member ? (
+                  <Link href={`/team/${member.slug}`} className="block">
+                    <div className="relative mb-6 aspect-square overflow-hidden rounded-2xl bg-muted">
+                      {member.image ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={member.image}
+                          alt={locale === 'ar' ? member.nameAr : member.nameEn}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        />
+                      ) : (
+                        <Users className="absolute inset-0 m-auto h-16 w-16 text-muted-foreground/30 transition-transform duration-500 group-hover:scale-110" />
+                      )}
+                    </div>
+                    <h4 className="text-xl font-bold text-foreground">
+                      {locale === 'ar' ? member.nameAr : member.nameEn}
+                    </h4>
+                    <p className="text-primary font-medium">
+                      {locale === 'ar' ? member.roleAr : member.roleEn}
+                    </p>
+                  </Link>
+                ) : (
+                  <>
+                    <div className="relative mb-6 aspect-square overflow-hidden rounded-2xl bg-muted">
+                      <Users className="absolute inset-0 m-auto h-16 w-16 text-muted-foreground/30 transition-transform duration-500 group-hover:scale-110" />
+                    </div>
+                    <h4 className="text-xl font-bold text-foreground">{th('team_placeholder_name')}</h4>
+                    <p className="text-primary font-medium">{th('team_placeholder_role')}</p>
+                  </>
+                )}
               </motion.div>
             ))}
           </motion.div>

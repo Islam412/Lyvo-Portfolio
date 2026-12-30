@@ -4,9 +4,11 @@ import { useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useSiteConfig } from '@/components/site-config-provider';
 
 export default function SellersClient() {
   const t = useTranslations('Sellers');
+  const config = useSiteConfig();
 
   return (
     <div className="container mx-auto px-6 py-24">
@@ -18,19 +20,14 @@ export default function SellersClient() {
       <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="max-w-2xl mx-auto">
         <h2 className="text-2xl font-bold mb-6 text-center text-foreground">{t('benefits')}</h2>
         <div className="space-y-4 mb-10">
-          {[
-            "وصول لآلاف العملاء المحتملين",
-            "لوحة تحكم سهلة لإدارة منتجاتك",
-            "دعم فني على مدار الساعة",
-            "حلول دفع آمنة وسريعة"
-          ].map((benefit, i) => (
+          {[t('benefit_1'), t('benefit_2'), t('benefit_3'), t('benefit_4')].map((benefit, i) => (
             <div key={i} className="flex items-center gap-3 bg-card p-4 rounded-xl border border-border">
               <CheckCircle2 className="h-6 w-6 text-green-500" />
               <span className="text-foreground">{benefit}</span>
             </div>
           ))}
         </div>
-        <Button size="lg" className="w-full h-14 rounded-full text-lg">{t('register')}</Button>
+        <Button size="lg" className="w-full h-14 rounded-full text-lg" render={<a href={config.sellerRegisterUrl || '#'} />} nativeButton={false}>{t('register')}</Button>
       </motion.div>
     </div>
   );

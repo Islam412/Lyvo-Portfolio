@@ -7,9 +7,11 @@ import { LanguageSwitcher } from './language-switcher';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import Image from 'next/image'; // استيراد مكون الصورة
+import { useSiteConfig } from '@/components/site-config-provider';
 
 export function Header() {
   const t = useTranslations('Header');
+  const config = useSiteConfig();
 
   return (
     <motion.header 
@@ -22,14 +24,18 @@ export function Header() {
         
         {/* اللوجو */}
         <Link href="/" className="flex items-center gap-2 group">
-          <Image 
-            src="/logo.png" 
-            alt="Lyvo Shop Logo" 
-            width={120} 
-            height={40} 
-            className="w-24 h-auto object-contain transition-transform group-hover:scale-105" 
-            priority // لتحميل الصورة بسرعة
-          />
+          {config.logoUrl ? (
+            <Image
+              src={config.logoUrl}
+              alt={`${config.brandName} Logo`}
+              width={120}
+              height={40}
+              className="w-24 h-auto object-contain transition-transform group-hover:scale-105"
+              priority
+            />
+          ) : (
+            <span className="text-2xl font-bold tracking-wide text-primary">{config.brandName}</span>
+          )}
         </Link>
 
         {/* روابط التنقل */}
@@ -49,7 +55,7 @@ export function Header() {
           <Button
             size="sm"
             className="hidden rounded-full px-6 sm:flex bg-primary hover:bg-primary/90 transition-all shadow-lg shadow-primary/25 hover:scale-105"
-            render={<a href="https://www.lyvoeg.com" target="_blank" rel="noopener noreferrer" />}
+            render={<a href={config.websiteUrl || '#'} target="_blank" rel="noopener noreferrer" />}
             nativeButton={false}
           >
             {t('visitWebsite')}

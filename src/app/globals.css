@@ -103,7 +103,14 @@
   html {
     @apply font-sans;
   }
-  html[lang="ar"] body {
-    font-family: 'Amiri', serif;
+  .container {
+    max-width: var(--container-width, 1200px);
+  }
+  html[data-layout="compact"] section {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+  html[data-layout="boxed"] body {
+    background-image: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 60%);
   }
 }

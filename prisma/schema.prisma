@@ -1,0 +1,144 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ------------------------------------------------------------
+// Core identity models
+// ------------------------------------------------------------
+model User {
+  id        String   @id @default(cuid())
+  username  String?  @unique
+  name      String
+  email     String   @unique
+  password  String   // bcrypt hashed
+  role      String   @default("USER") // SUPER_ADMIN | ADMIN | EDITOR | USER
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sessions  Session[]
+  activity  ActivityLog[]
+}
+
+// ------------------------------------------------------------
+// Role & Permission system (RBAC)
+// ------------------------------------------------------------
+model Role {
+  id          String      @id @default(cuid())
+  name        String      @unique // SUPER_ADMIN | ADMIN | EDITOR | USER
+  description String?
+  isSystem    Boolean     @default(false) // protected built-in roles
+  // stored as JSON array of permission keys, e.g. ["users:read","users:write"]
+  permissions String      @default("[]")
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+// Canonical permission definitions (metadata, not assigned directly)
+model Permission {
+  id          String   @id @default(cuid())
+  name        String   @unique // e.g. "users:write"
+  label       String   // human readable label
+  module      String   // users | roles | theme | settings | activity-logs
+  action      String   // create | read | update | delete | manage
+  description String?
+  createdAt   DateTime @default(now())
+}
+
+// ------------------------------------------------------------
+// Dynamic theme settings (database-driven)
+// ------------------------------------------------------------
+model ThemeSetting {
+  id               String   @id @default(cuid())
+  fontFamily       String   @default("system-ui, -apple-system, sans-serif")
+  fontSizeBase     String   @default("1rem")
+  primaryColor     String   @default("#6366f1")
+  secondaryColor   String   @default("#cbd5e1")
+  backgroundColor  String   @default("#ffffff")
+  surfaceColor     String   @default("#f8fafc")
+  textColor        String   @default("#0f172a")
+  borderColor      String   @default("#e2e8f0")
+  colorPalette     String   @default("[]") // JSON array
+  layoutMode       String   @default("default") // default | boxed | compact
+  containerWidth   String   @default("1200px")
+  borderRadius     String   @default("1rem")
+  sidebarConfig    String   @default("{}") // JSON
+  appearancePrefs  String   @default("{}") // JSON
+  updatedAt        DateTime @updatedAt
+}
+
+// ------------------------------------------------------------
+// Website configuration
+// ------------------------------------------------------------
+model WebsiteSetting {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String
+  description String?
+  updatedAt   DateTime @updatedAt
+}
+
+// ------------------------------------------------------------
+// Portfolio content overrides (CMS)
+// ------------------------------------------------------------
+model ContentOverride {
+  id        String   @id @default(cuid())
+  locale    String   // ar | en
+  key       String   // dot-path, e.g. "Home.hero_title_1"
+  value     String
+  updatedAt DateTime @updatedAt
+
+  @@unique([locale, key])
+}
+
+// ------------------------------------------------------------
+// Team members (editable from the dashboard)
+// ------------------------------------------------------------
+model TeamMember {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  nameAr    String
+  nameEn    String
+  roleAr    String
+  roleEn    String
+  bioAr     String   @default("")
+  bioEn     String   @default("")
+  image     String   @default("")
+  linkedin  String   @default("")
+  published Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ------------------------------------------------------------
+// Activity / audit log
+// ------------------------------------------------------------
+model ActivityLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String   // e.g. "user.create", "theme.update"
+  entity    String   // e.g. "User", "ThemeSetting"
+  entityId  String?
+  details   String?  // JSON payload
+  ipAddress String?
+  createdAt DateTime @default(now())
+}
+
+// ------------------------------------------------------------
+// Server-side sessions (optional, complementary to JWT cookie)
+// ------------------------------------------------------------
+model Session {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token        String   @unique
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+}

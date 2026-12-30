@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Mail, MessageCircle, ArrowUp, Apple, Play } from 'lucide-react';
 import Image from 'next/image'; // استيراد مكون الصورة
+import { useSiteConfig } from '@/components/site-config-provider';
 
 // أيقونات سوشيال ميديا يدوية (SVG)
 const LinkedInIcon = () => (
@@ -23,6 +24,7 @@ const TikTokIcon = () => (
 export function Footer() {
   const t = useTranslations('Footer');
   const th = useTranslations('Header');
+  const config = useSiteConfig();
 
   return (
     <footer className="relative border-t border-white/5 bg-background pt-20 pb-8 overflow-hidden">
@@ -33,22 +35,26 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-6">
             {/* اللوجو */}
             <Link href="/" className="flex items-center gap-2">
-              <Image 
-                src="/logo.png" 
-                alt="Lyvo Shop Logo" 
-                width={140} 
-                height={45} 
-                className="w-28 h-auto object-contain" 
-              />
+              {config.logoUrl ? (
+                <Image
+                  src={config.logoUrl}
+                  alt={`${config.brandName} Logo`}
+                  width={140}
+                  height={45}
+                  className="w-28 h-auto object-contain"
+                />
+              ) : (
+                <span className="text-2xl font-bold text-primary">{config.brandName}</span>
+              )}
             </Link>
             
             <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">{t('company_desc')}</p>
             
             <div className="flex items-center gap-3 pt-2">
-              <a href="#" className="p-2 rounded-full bg-white/5 hover:bg-[#0077b5]/20 hover:text-[#0077b5] transition-all"><LinkedInIcon /></a>
-              <a href="#" className="p-2 rounded-full bg-white/5 hover:bg-[#E1306C]/20 hover:text-[#E1306C] transition-all"><InstagramIcon /></a>
-              <a href="#" className="p-2 rounded-full bg-white/5 hover:bg-[#1877F2]/20 hover:text-[#1877F2] transition-all"><FacebookIcon /></a>
-              <a href="#" className="p-2 rounded-full bg-white/5 hover:bg-white/20 hover:text-white transition-all"><TikTokIcon /></a>
+              <a href={config.socialLinkedin || '#'} aria-label="LinkedIn" className="p-2 rounded-full bg-white/5 hover:bg-[#0077b5]/20 hover:text-[#0077b5] transition-all"><LinkedInIcon /></a>
+              <a href={config.socialInstagram || '#'} aria-label="Instagram" className="p-2 rounded-full bg-white/5 hover:bg-[#E1306C]/20 hover:text-[#E1306C] transition-all"><InstagramIcon /></a>
+              <a href={config.socialFacebook || '#'} aria-label="Facebook" className="p-2 rounded-full bg-white/5 hover:bg-[#1877F2]/20 hover:text-[#1877F2] transition-all"><FacebookIcon /></a>
+              <a href={config.socialTiktok || '#'} aria-label="TikTok" className="p-2 rounded-full bg-white/5 hover:bg-white/20 hover:text-white transition-all"><TikTokIcon /></a>
             </div>
           </div>
 
@@ -72,15 +78,15 @@ export function Footer() {
 
           <div className="lg:col-span-4 space-y-8">
             <div>
-              <h4 className="mb-4 text-sm font-bold uppercase tracking-wider">حمل التطبيق</h4>
+              <h4 className="mb-4 text-sm font-bold uppercase tracking-wider">{t('download_app')}</h4>
               <div className="flex flex-col gap-3">
-                <a href="#" className="flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-4 py-3 transition-all group">
+                <a href={config.appGooglePlayUrl || '#'} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-4 py-3 transition-all group">
                   <Play className="h-5 w-5 group-hover:text-primary transition-colors" />
-                  <div className="text-start"><p className="text-[10px] text-muted-foreground uppercase">Get it on</p><p className="text-sm font-semibold">Google Play</p></div>
+                  <div className="text-start"><p className="text-[10px] text-muted-foreground uppercase">{t('get_it_on')}</p><p className="text-sm font-semibold">{t('google_play')}</p></div>
                 </a>
-                <a href="#" className="flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-4 py-3 transition-all group">
+                <a href={config.appStoreUrl || '#'} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-4 py-3 transition-all group">
                   <Apple className="h-5 w-5 group-hover:text-primary transition-colors" />
-                  <div className="text-start"><p className="text-[10px] text-muted-foreground uppercase">Download on</p><p className="text-sm font-semibold">App Store</p></div>
+                  <div className="text-start"><p className="text-[10px] text-muted-foreground uppercase">{t('download_on')}</p><p className="text-sm font-semibold">{t('app_store')}</p></div>
                 </a>
               </div>
             </div>
@@ -95,7 +101,7 @@ export function Footer() {
         </div>
         
         <div className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 md:flex-row">
-          <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Lyvo Shop. {t('rights')}</p>
+          <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} {config.brandName}. {t('rights')}</p>
           <a href="#top" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">{t('back_to_top')} <ArrowUp className="h-4 w-4" /></a>
         </div>
       </div>
