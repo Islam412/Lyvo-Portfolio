@@ -355,13 +355,23 @@
       "roleEn": "Role (English)",
       "bioAr": "Bio (Arabic)",
       "bioEn": "Bio (English)",
-      "image": "Image URL",
+      "image": "Member photo",
       "linkedin": "LinkedIn URL",
       "published": "Published on website",
       "updated": "Team member updated",
       "created": "Team member added",
       "deleted": "Team member deleted",
       "deleteConfirm": "Delete this team member permanently?"
+    },
+    "imageInput": {
+      "urlPlaceholder": "https://... or /uploads/...",
+      "fromDevice": "Upload from device",
+      "uploading": "Uploading...",
+      "invalidType": "Unsupported file type (PNG, JPG, WEBP, GIF or AVIF only)",
+      "tooLarge": "Image is larger than 5MB",
+      "error": "Could not upload the image, please try again",
+      "remove": "Remove image",
+      "hint": "Paste an image URL or upload an image from your device (max 5MB)"
     },
     "site": {
       "title": "Site & Contact Details",
@@ -381,7 +391,7 @@
       },
       "fields": {
         "brandName": "Brand name",
-        "logoUrl": "Logo URL",
+        "logoUrl": "Site logo",
         "websiteUrl": "Main website URL",
         "heroPrimaryCtaUrl": "Hero primary button URL",
         "contactEmail": "Email address",

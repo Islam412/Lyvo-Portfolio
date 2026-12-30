@@ -6,6 +6,7 @@ import { useRouter } from '@/i18n/navigation';
 import { RotateCcw, Save } from 'lucide-react';
 import type { SiteConfig } from '@/lib/site-config-shared';
 import { adminBtnPrimary, adminCard, adminInput, adminLabel } from './ui';
+import { ImageInput } from './image-input';
 
 const GROUPS: Array<{ titleKey: string; fields: Array<{ key: keyof SiteConfig; labelKey: string; type?: 'text' | 'textarea' | 'checkbox' }> }> = [
   {
@@ -187,6 +188,22 @@ export function SiteForm({ initial, canWrite }: { initial: SiteConfig; canWrite:
                       />
                       {t(`site.fields.${field.labelKey}`)}
                     </label>
+                  );
+                }
+                if (field.key === 'logoUrl') {
+                  return (
+                    <div key={field.key} className="sm:col-span-2">
+                      <label htmlFor={`site-${field.key}`} className={adminLabel}>
+                        {t(`site.fields.${field.labelKey}`)}
+                      </label>
+                      <ImageInput
+                        id={`site-${field.key}`}
+                        value={String(value ?? '')}
+                        onChange={(v) => update(field.key, v)}
+                        disabled={!canWrite}
+                        folder="site"
+                      />
+                    </div>
                   );
                 }
                 return (

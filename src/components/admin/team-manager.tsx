@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { Pencil, Plus, Trash2, X } from 'lucide-react';
 import { adminBtnPrimary, adminCard, adminInput, adminLabel } from './ui';
+import { ImageInput } from './image-input';
 
 export type TeamRow = {
   id: string;
@@ -222,11 +223,17 @@ export function TeamManager({
               <label className={adminLabel}>{t('team.bioEn')}</label>
               <textarea rows={3} value={form.bioEn} onChange={(e) => setField('bioEn', e.target.value)} dir="ltr" className={`${adminInput} resize-y`} />
             </div>
-            <div>
-              <label className={adminLabel}>{t('team.image')}</label>
-              <input value={form.image} onChange={(e) => setField('image', e.target.value)} dir="ltr" className={adminInput} placeholder="/images/team/photo.jpg" />
+            <div className="sm:col-span-2">
+              <label htmlFor="team-image" className={adminLabel}>{t('team.image')}</label>
+              <ImageInput
+                id="team-image"
+                value={form.image}
+                onChange={(value) => setField('image', value)}
+                disabled={!canWrite}
+                folder="team"
+              />
             </div>
-            <div>
+            <div className="sm:col-span-2">
               <label className={adminLabel}>{t('team.linkedin')}</label>
               <input value={form.linkedin} onChange={(e) => setField('linkedin', e.target.value)} dir="ltr" className={adminInput} placeholder="https://linkedin.com/in/..." />
             </div>

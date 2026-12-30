@@ -4,7 +4,6 @@
 import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Mail, MessageCircle, ArrowUp, Apple, Play } from 'lucide-react';
-import Image from 'next/image'; // استيراد مكون الصورة
 import { useSiteConfig } from '@/components/site-config-provider';
 
 // أيقونات سوشيال ميديا يدوية (SVG)
@@ -47,12 +46,11 @@ export function Footer() {
             {/* اللوجو */}
             <Link href="/" className="flex items-center gap-2">
               {config.logoUrl ? (
-                <Image
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
                   src={config.logoUrl}
                   alt={`${config.brandName} Logo`}
-                  width={140}
-                  height={45}
-                  className="w-28 h-auto object-contain"
+                  className="w-28 h-auto max-h-14 object-contain"
                 />
               ) : (
                 <span className="text-2xl font-bold text-primary">{config.brandName}</span>

@@ -6,7 +6,6 @@ import { ThemeToggle } from './theme-toggle';
 import { LanguageSwitcher } from './language-switcher';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
-import Image from 'next/image'; // استيراد مكون الصورة
 import { useSiteConfig } from '@/components/site-config-provider';
 
 export function Header() {
@@ -25,13 +24,11 @@ export function Header() {
         {/* اللوجو */}
         <Link href="/" className="flex items-center gap-2 group">
           {config.logoUrl ? (
-            <Image
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
               src={config.logoUrl}
               alt={`${config.brandName} Logo`}
-              width={120}
-              height={40}
-              className="w-24 h-auto object-contain transition-transform group-hover:scale-105"
-              priority
+              className="w-24 h-auto max-h-12 object-contain transition-transform group-hover:scale-105"
             />
           ) : (
             <span className="text-2xl font-bold tracking-wide text-primary">{config.brandName}</span>
