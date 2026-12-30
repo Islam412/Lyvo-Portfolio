@@ -7,7 +7,7 @@ Next.js portfolio + admin dashboard (Arabic/English, RTL/LTR).
 The launcher installs dependencies (if missing), applies database migrations, generates Prisma client, builds the project, starts the server on port 3000 and opens the portfolio and admin panel in the browser.
 
 ### Windows
-Double-click `start.bat` (or run it from CMD / PowerShell).
+Double-click `start.bat`, or run it from CMD as `start.bat`, or from PowerShell as `.\start.bat`.
 
 ### Linux & macOS
 ```bash
