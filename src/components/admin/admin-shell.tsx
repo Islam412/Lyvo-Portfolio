@@ -17,6 +17,8 @@ import {
   FileText,
   UsersRound,
   Globe,
+  LayoutGrid,
+  Inbox,
 } from 'lucide-react';
 import { cn } from 'cn';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -32,8 +34,10 @@ type NavItem = {
 
 const NAV_ITEMS: NavItem[] = [
   { href: '/admin', key: 'dashboard', icon: LayoutDashboard, permission: null },
+  { href: '/admin/sections', key: 'sections', icon: LayoutGrid, permission: 'content:read' },
   { href: '/admin/content', key: 'content', icon: FileText, permission: 'content:read' },
   { href: '/admin/team', key: 'team', icon: UsersRound, permission: 'team:read' },
+  { href: '/admin/messages', key: 'messages', icon: Inbox, permission: 'content:read' },
   { href: '/admin/theme', key: 'theme', icon: Palette, permission: 'theme:read' },
   { href: '/admin/site', key: 'site', icon: Globe, permission: 'settings:read' },
   { href: '/admin/users', key: 'users', icon: Users, permission: 'users:read' },
@@ -86,9 +90,9 @@ export function AdminShell({
 
       {/* Sidebar */}
       <aside
+        data-open={sidebarOpen ? 'true' : 'false'}
         className={cn(
-          'fixed inset-y-0 start-0 z-50 flex w-64 flex-col border-e border-border bg-card transition-transform duration-200 lg:static lg:translate-x-0',
-          sidebarOpen ? 'translate-x-0' : '-translate-x-full rtl:translate-x-full'
+          'admin-sidebar fixed inset-y-0 start-0 z-50 flex w-64 flex-col border-e border-border bg-card transition-transform duration-200 lg:static'
         )}
       >
         <div className="flex h-16 items-center justify-between border-b border-border px-4">

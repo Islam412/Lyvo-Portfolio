@@ -1,5 +1,6 @@
 import { buildMetadata } from '@/lib/seo';
 import { getPublishedTeam } from '@/lib/team';
+import { getSectionItems } from '@/lib/sections';
 import HomeClient from './home-client';
 
 export const dynamic = 'force-dynamic';
@@ -18,6 +19,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export default async function HomePage() {
-  const members = await getPublishedTeam();
-  return <HomeClient members={members} />;
+  const [members, items] = await Promise.all([getPublishedTeam(), getSectionItems()]);
+  return <HomeClient members={members} items={items} />;
 }

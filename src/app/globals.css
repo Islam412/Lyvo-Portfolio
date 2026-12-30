@@ -51,6 +51,7 @@
 }
 
 :root {
+  color-scheme: light;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -73,6 +74,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: oklch(0.22 0.03 260);
   --foreground: oklch(0.98 0 0);
   --card: oklch(0.27 0.04 260);
@@ -112,5 +114,16 @@
   }
   html[data-layout="boxed"] body {
     background-image: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 60%);
+  }
+
+  /* Admin sidebar: hidden off-canvas on mobile only, always visible on desktop.
+     RTL-safe regardless of Tailwind variant ordering. */
+  @media (max-width: 1023px) {
+    .admin-sidebar[data-open="false"] {
+      transform: translateX(-100%);
+    }
+    html[dir="rtl"] .admin-sidebar[data-open="false"] {
+      transform: translateX(100%);
+    }
   }
 }

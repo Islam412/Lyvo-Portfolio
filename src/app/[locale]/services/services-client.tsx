@@ -1,20 +1,13 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import { motion } from 'framer-motion';
-import { ShoppingBag, Video, Glasses, Sparkles, BookOpen, Store } from 'lucide-react';
+import { resolveSectionIcon } from '@/lib/icon-map';
+import type { SectionItemDTO } from '@/lib/sections';
 
-export default function ServicesClient() {
+export default function ServicesClient({ items = [] }: { items?: SectionItemDTO[] }) {
   const t = useTranslations('Services');
-
-  const services = [
-    { icon: ShoppingBag, title: t('marketplace_title'), desc: t('marketplace_desc') },
-    { icon: Video, title: t('live_title'), desc: t('live_desc') },
-    { icon: Glasses, title: t('ar_title'), desc: t('ar_desc') },
-    { icon: Sparkles, title: t('ai_title'), desc: t('ai_desc') },
-    { icon: BookOpen, title: t('story_title'), desc: t('story_desc') },
-    { icon: Store, title: t('seller_title'), desc: t('seller_desc') },
-  ];
+  const locale = useLocale();
 
   return (
     <div className="container mx-auto px-6 py-24">
@@ -24,22 +17,29 @@ export default function ServicesClient() {
       </motion.div>
 
       <div className="grid md:grid-cols-3 gap-8">
-        {services.map((service, i) => (
-          <motion.div 
-            key={i}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1, duration: 0.5 }}
-            className="group bg-card p-10 rounded-3xl shadow-sm border border-border hover:shadow-xl hover:-translate-y-2 transition-all"
-          >
-            <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary mb-6 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-              <service.icon className="h-7 w-7" />
-            </div>
-            <h2 className="text-2xl font-bold text-foreground mb-4">{service.title}</h2>
-            <p className="text-muted-foreground leading-relaxed">{service.desc}</p>
-          </motion.div>
-        ))}
+        {items.map((service, i) => {
+          const Icon = resolveSectionIcon(service.icon);
+          return (
+            <motion.div 
+              key={service.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1, duration: 0.5 }}
+              className="group bg-card p-10 rounded-3xl shadow-sm border border-border hover:shadow-xl hover:-translate-y-2 transition-all"
+            >
+              <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary mb-6 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                <Icon className="h-7 w-7" />
+              </div>
+              <h2 className="text-2xl font-bold text-foreground mb-4">
+                {locale === 'ar' ? service.titleAr : service.titleEn || service.titleAr}
+              </h2>
+              <p className="text-muted-foreground leading-relaxed">
+                {locale === 'ar' ? service.descAr : service.descEn || service.descAr}
+              </p>
+            </motion.div>
+          );
+        })}
       </div>
     </div>
   );

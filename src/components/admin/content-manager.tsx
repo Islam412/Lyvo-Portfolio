@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
-import { RotateCcw, Save, Search } from 'lucide-react';
+import { RotateCcw, Save, Search, X } from 'lucide-react';
 import type { ContentEntry } from '@/lib/content';
 import { adminBtnPrimary, adminCard, adminInput } from './ui';
 
@@ -119,6 +119,36 @@ export function ContentManager({
     }
   }
 
+  async function handleResetAll() {
+    if (!canWrite) return;
+    if (!window.confirm(t('content.resetAllConfirm'))) return;
+    setSaving(true);
+    setError(null);
+    setSuccess(null);
+    try {
+      const res = await fetch('/api/admin/content', { method: 'DELETE' });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(data.error || t('common.error'));
+        return;
+      }
+      const updated: ContentEntry[] = data.entries ?? [];
+      setEntries(
+        updated.map((e) => ({
+          ...e,
+          arValue: e.overrideAr ?? e.ar,
+          enValue: e.overrideEn ?? e.en,
+        }))
+      );
+      setSuccess(t('content.resetAllDone'));
+      router.refresh();
+    } catch {
+      setError(t('common.error'));
+    } finally {
+      setSaving(false);
+    }
+  }
+
   return (
     <div className="mx-auto max-w-6xl space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -127,10 +157,21 @@ export function ContentManager({
           <p className="mt-1 text-sm text-muted-foreground">{t('content.subtitle')}</p>
         </div>
         {canWrite ? (
-          <button type="button" onClick={handleSave} disabled={saving} className={adminBtnPrimary}>
-            <Save className="h-4 w-4" />
-            {saving ? t('common.saving') : t('content.saveAll')}
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={handleResetAll}
+              disabled={saving}
+              className="inline-flex items-center gap-2 rounded-xl border border-destructive/30 px-4 py-2 text-sm font-medium text-destructive transition hover:bg-destructive/10 disabled:opacity-60"
+            >
+              <X className="h-4 w-4" />
+              {t('content.resetAll')}
+            </button>
+            <button type="button" onClick={handleSave} disabled={saving} className={adminBtnPrimary}>
+              <Save className="h-4 w-4" />
+              {saving ? t('common.saving') : t('content.saveAll')}
+            </button>
+          </div>
         ) : null}
       </div>
 

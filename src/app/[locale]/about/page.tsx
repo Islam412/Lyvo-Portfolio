@@ -1,5 +1,8 @@
 import { buildMetadata } from '@/lib/seo';
+import { getSectionItems } from '@/lib/sections';
 import AboutClient from './about-client';
+
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -14,6 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-export default function AboutPage() {
-  return <AboutClient />;
+export default async function AboutPage() {
+  const items = await getSectionItems('about');
+  return <AboutClient items={items} />;
 }

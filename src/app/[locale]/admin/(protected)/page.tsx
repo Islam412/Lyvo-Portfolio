@@ -4,7 +4,6 @@ import { getCurrentUser, requireAuth } from '@/lib/auth';
 import { Link } from '@/i18n/navigation';
 import {
   Users,
-  UserCheck,
   Shield,
   Palette,
   ArrowRight,
@@ -12,6 +11,8 @@ import {
   FileText,
   UsersRound,
   Globe,
+  LayoutGrid,
+  Inbox,
 } from 'lucide-react';
 import { adminCard } from '@/components/admin/ui';
 
@@ -36,6 +37,8 @@ export default async function AdminDashboardPage() {
     totalUsers,
     activeUsers,
     teamCount,
+    sectionCount,
+    messageCount,
     contentOverrideCount,
     recentUsers,
     recentActivity,
@@ -43,6 +46,8 @@ export default async function AdminDashboardPage() {
     prisma.user.count(),
     prisma.user.count({ where: { isActive: true } }),
     prisma.teamMember.count(),
+    prisma.sectionItem.count(),
+    prisma.contactMessage.count(),
     prisma.contentOverride.count(),
     prisma.user.findMany({
       orderBy: { createdAt: 'desc' },
@@ -58,37 +63,43 @@ export default async function AdminDashboardPage() {
 
   const stats = [
     {
+      key: 'sectionItems',
+      value: sectionCount,
+      icon: LayoutGrid,
+      className: 'bg-primary/10 text-primary',
+    },
+    {
       key: 'teamMembers',
       value: teamCount,
       icon: UsersRound,
-      className: 'bg-primary/10 text-primary',
+      className: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+    },
+    {
+      key: 'contactMessages',
+      value: messageCount,
+      icon: Inbox,
+      className: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
     },
     {
       key: 'contentOverrides',
       value: contentOverrideCount,
       icon: FileText,
-      className: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
-    },
-    {
-      key: 'totalUsers',
-      value: totalUsers,
-      icon: Users,
-      className: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
-    },
-    {
-      key: 'activeUsers',
-      value: activeUsers,
-      icon: UserCheck,
       className: 'bg-violet-500/10 text-violet-600 dark:text-violet-400',
     },
   ] as const;
 
   const quickActions = [
     ...(permissions.includes('content:read')
+      ? [{ label: t('dashboard.manageSections'), href: '/admin/sections', icon: LayoutGrid }]
+      : []),
+    ...(permissions.includes('content:read')
       ? [{ label: t('dashboard.editContent'), href: '/admin/content', icon: FileText }]
       : []),
     ...(permissions.includes('team:read')
       ? [{ label: t('dashboard.manageTeam'), href: '/admin/team', icon: UsersRound }]
+      : []),
+    ...(permissions.includes('content:read')
+      ? [{ label: t('dashboard.viewMessages'), href: '/admin/messages', icon: Inbox }]
       : []),
     ...(permissions.includes('theme:read')
       ? [{ label: t('dashboard.customizeTheme'), href: '/admin/theme', icon: Palette }]

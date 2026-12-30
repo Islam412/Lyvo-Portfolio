@@ -28,6 +28,8 @@ if not exist "node_modules" (
 echo [2/4] Preparing database...
 call npx prisma migrate deploy
 if errorlevel 1 goto :fail
+call npx prisma generate
+if errorlevel 1 goto :fail
 
 echo [3/4] Building project...
 call npm run build

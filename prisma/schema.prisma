@@ -117,6 +117,45 @@ model TeamMember {
 }
 
 // ------------------------------------------------------------
+// Dynamic section items (services, about cards, stats, seller
+// benefits, job openings) fully manageable from the dashboard
+// ------------------------------------------------------------
+model SectionItem {
+  id         String   @id @default(cuid())
+  kind       String   // services | about | stats | seller_benefits | jobs
+  icon       String   @default("")
+  titleAr    String   @default("")
+  titleEn    String   @default("")
+  descAr     String   @default("")
+  descEn     String   @default("")
+  prefix     String   @default("")
+  value      String   @default("")
+  suffix     String   @default("")
+  link       String   @default("")
+  metaAr     String   @default("")
+  metaEn     String   @default("")
+  published  Boolean  @default(true)
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([kind, sortOrder])
+}
+
+// ------------------------------------------------------------
+// Contact form messages (sent from the public contact page)
+// ------------------------------------------------------------
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  locale    String   @default("ar")
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+// ------------------------------------------------------------
 // Activity / audit log
 // ------------------------------------------------------------
 model ActivityLog {

@@ -48,7 +48,15 @@ export function buildThemeCss(input: Partial<ThemeValues>): string {
   const t = normalizeTheme(input);
   const mutedText = `color-mix(in srgb, ${t.textColor} 68%, transparent)`;
   const onPrimary = '#ffffff';
-  return `:root{
+  // Light palette is scoped to html:not(.dark) so the dark palette in
+  // globals.css is never overridden when dark mode is active.
+  return `html:root{
+  --font-sans: ${t.fontFamily};
+  --container-width: ${t.containerWidth};
+  --radius: ${t.borderRadius};
+  font-size: ${t.fontSizeBase};
+}
+html:not(.dark){
   --primary: ${t.primaryColor};
   --primary-foreground: ${onPrimary};
   --ring: ${t.primaryColor};
@@ -66,12 +74,8 @@ export function buildThemeCss(input: Partial<ThemeValues>): string {
   --accent-foreground: ${t.textColor};
   --border: ${t.borderColor};
   --input: ${t.borderColor};
-  --font-sans: ${t.fontFamily};
-  --container-width: ${t.containerWidth};
-  --radius: ${t.borderRadius};
-  font-size: ${t.fontSizeBase};
 }
-.dark{
+html.dark{
   --primary: ${t.primaryColor};
   --primary-foreground: ${onPrimary};
   --ring: ${t.primaryColor};

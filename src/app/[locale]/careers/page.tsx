@@ -1,5 +1,8 @@
 import { buildMetadata } from '@/lib/seo';
+import { getSectionItems } from '@/lib/sections';
 import CareersClient from './careers-client';
+
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -14,6 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-export default function CareersPage() {
-  return <CareersClient />;
+export default async function CareersPage() {
+  const jobs = await getSectionItems('jobs');
+  return <CareersClient jobs={jobs} />;
 }

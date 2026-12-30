@@ -1,6 +1,9 @@
 // src/app/[locale]/services/page.tsx
 import { buildMetadata } from '@/lib/seo';
+import { getSectionItems } from '@/lib/sections';
 import ServicesClient from './services-client';
+
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -15,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-export default function ServicesPage() {
-  return <ServicesClient />;
+export default async function ServicesPage() {
+  const items = await getSectionItems('services');
+  return <ServicesClient items={items} />;
 }

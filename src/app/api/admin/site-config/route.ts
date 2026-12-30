@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { requireApiPermission, jsonError } from '@/lib/api-auth';
 import { logActivity, getRequestIp } from '@/lib/activity';
-import { getSiteConfig, normalizeSiteConfig, saveSiteConfig } from '@/lib/site-config';
+import { DEFAULT_SITE_CONFIG, getSiteConfig, normalizeSiteConfig, saveSiteConfig } from '@/lib/site-config';
 
 export const dynamic = 'force-dynamic';
 
@@ -34,6 +34,26 @@ export async function PUT(req: Request) {
     entity: 'WebsiteSetting',
     entityId: 'site_config',
     details: { keys: Object.keys(body) },
+    ipAddress: getRequestIp(req),
+  });
+
+  revalidatePath('/', 'layout');
+
+  return NextResponse.json({ success: true, config: saved });
+}
+
+export async function DELETE(req: Request) {
+  const guard = await requireApiPermission('settings:write');
+  if (!guard.user) return guard.response;
+
+  const saved = await saveSiteConfig(DEFAULT_SITE_CONFIG);
+
+  await logActivity({
+    userId: guard.user.id,
+    action: 'site-config.reset',
+    entity: 'WebsiteSetting',
+    entityId: 'site_config',
+    details: { reset: true },
     ipAddress: getRequestIp(req),
   });
 

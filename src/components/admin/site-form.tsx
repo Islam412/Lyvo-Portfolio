@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
-import { Save } from 'lucide-react';
+import { RotateCcw, Save } from 'lucide-react';
 import type { SiteConfig } from '@/lib/site-config-shared';
 import { adminBtnPrimary, adminCard, adminInput, adminLabel } from './ui';
 
@@ -95,11 +95,47 @@ export function SiteForm({ initial, canWrite }: { initial: SiteConfig; canWrite:
     }
   }
 
+  async function handleReset() {
+    if (!canWrite) return;
+    if (!window.confirm(t('site.resetConfirm'))) return;
+    setSaving(true);
+    setError(null);
+    setSuccess(null);
+    try {
+      const res = await fetch('/api/admin/site-config', { method: 'DELETE' });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(data.error || t('common.error'));
+        return;
+      }
+      setConfig(data.config ?? config);
+      setSuccess(t('site.resetDone'));
+      router.refresh();
+    } catch {
+      setError(t('common.error'));
+    } finally {
+      setSaving(false);
+    }
+  }
+
   return (
     <div className="mx-auto max-w-4xl space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">{t('site.title')}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">{t('site.subtitle')}</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">{t('site.title')}</h1>
+          <p className="mt-1 text-sm text-muted-foreground">{t('site.subtitle')}</p>
+        </div>
+        {canWrite ? (
+          <button
+            type="button"
+            onClick={handleReset}
+            disabled={saving}
+            className="inline-flex items-center gap-2 rounded-xl border border-destructive/30 px-4 py-2 text-sm font-medium text-destructive transition hover:bg-destructive/10 disabled:opacity-60"
+          >
+            <RotateCcw className="h-4 w-4" />
+            {t('site.resetAll')}
+          </button>
+        ) : null}
       </div>
 
       {!canWrite ? (

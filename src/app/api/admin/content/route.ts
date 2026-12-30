@@ -80,3 +80,23 @@ export async function PUT(req: Request) {
   const entries = await listContentEntries();
   return NextResponse.json({ success: true, updated: applied.length, entries });
 }
+
+export async function DELETE(req: Request) {
+  const guard = await requireApiPermission('content:write');
+  if (!guard.user) return guard.response;
+
+  const result = await prisma.contentOverride.deleteMany({});
+
+  await logActivity({
+    userId: guard.user.id,
+    action: 'content.reset',
+    entity: 'ContentOverride',
+    details: { deleted: result.count },
+    ipAddress: getRequestIp(req),
+  });
+
+  revalidatePath('/', 'layout');
+
+  const entries = await listContentEntries();
+  return NextResponse.json({ success: true, deleted: result.count, entries });
+}

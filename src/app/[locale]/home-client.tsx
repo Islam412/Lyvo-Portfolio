@@ -3,19 +3,29 @@
 
 import { useTranslations, useLocale } from 'next-intl';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Smartphone, Sparkles, ShoppingBag, Video, Glasses, Users } from 'lucide-react';
+import { ArrowRight, Smartphone, Sparkles, Users } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import { AnimatedCounter } from '@/components/ui/animated-counter';
 import { Link } from '@/i18n/navigation';
 import { useSiteConfig } from '@/components/site-config-provider';
+import { resolveSectionIcon } from '@/lib/icon-map';
 import type { TeamMemberDTO } from '@/lib/team';
+import type { SectionItemDTO } from '@/lib/sections';
 
-export default function HomeClient({ members = [] }: { members?: TeamMemberDTO[] }) {
+export default function HomeClient({
+  members = [],
+  items = [],
+}: {
+  members?: TeamMemberDTO[];
+  items?: SectionItemDTO[];
+}) {
   const t = useTranslations('Header');
   const th = useTranslations('Home');
   const locale = useLocale();
   const config = useSiteConfig();
+  const stats = items.filter((item) => item.kind === 'stats');
+  const services = items.filter((item) => item.kind === 'services').slice(0, 3);
 
   const fadeUp: Variants = {
     hidden: { opacity: 0, y: 60 },
@@ -123,81 +133,76 @@ export default function HomeClient({ members = [] }: { members?: TeamMemberDTO[]
       </section>
 
       {/* Stats Section */}
-      <section className="py-24 bg-muted/30 border-y border-border relative z-10">
-        <div className="container mx-auto px-6">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-2 gap-8 md:grid-cols-4">
-            <motion.div variants={fadeUp} className="text-center">
-              <div className="text-5xl md:text-6xl font-bold text-foreground mb-2 font-sans tracking-tight">
-                +<AnimatedCounter value={22000} duration={4} />
-              </div>
-              <div className="text-sm md:text-base text-muted-foreground font-medium">{th('products')}</div>
+      {stats.length > 0 ? (
+        <section className="py-24 bg-muted/30 border-y border-border relative z-10">
+          <div className="container mx-auto px-6">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-2 gap-8 md:grid-cols-4">
+              {stats.map((stat, i) => (
+                <motion.div key={stat.id} variants={fadeUp} className="text-center">
+                  <div className="text-5xl md:text-6xl font-bold text-foreground mb-2 font-sans tracking-tight">
+                    <AnimatedCounter
+                      value={Number(stat.value) || 0}
+                      prefix={stat.prefix}
+                      suffix={stat.suffix}
+                      duration={3 + (i % 3) * 0.5}
+                    />
+                  </div>
+                  <div className="text-sm md:text-base text-muted-foreground font-medium">
+                    {locale === 'ar' ? stat.titleAr : stat.titleEn || stat.titleAr}
+                  </div>
+                </motion.div>
+              ))}
             </motion.div>
-            
-            <motion.div variants={fadeUp} className="text-center">
-              <div className="text-5xl md:text-6xl font-bold text-foreground mb-2 font-sans tracking-tight">
-                <AnimatedCounter value={21} duration={3} />
-              </div>
-              <div className="text-sm md:text-base text-muted-foreground font-medium">{th('categories')}</div>
-            </motion.div>
-            
-            <motion.div variants={fadeUp} className="text-center">
-              <div className="text-5xl md:text-6xl font-bold text-foreground mb-2 font-sans tracking-tight">
-                <AnimatedCounter value={2025} duration={4.5} />
-              </div>
-              <div className="text-sm md:text-base text-muted-foreground font-medium">{th('founded')}</div>
-            </motion.div>
-            
-            <motion.div variants={fadeUp} className="text-center">
-              <div className="text-5xl md:text-6xl font-bold text-foreground mb-2 font-sans tracking-tight">
-                <AnimatedCounter value={100} suffix="%" duration={3.5} />
-              </div>
-              <div className="text-sm md:text-base text-muted-foreground font-medium">{th('delivery')}</div>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
+          </div>
+        </section>
+      ) : null}
 
       {/* Services Section */}
-      <section className="py-32 relative z-10">
-        <div className="container mx-auto px-6">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center mb-20">
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">{th('services_title')}</h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">{th('services_subtitle')}</p>
-          </motion.div>
-          
-          <motion.div 
-            initial="hidden" 
-            whileInView="visible" 
-            viewport={{ once: true }} 
-            variants={staggerContainer}
-            className="grid gap-8 md:grid-cols-3"
-          >
-            {[
-              { icon: ShoppingBag, title: th('service_1_title'), desc: th('service_1_desc') },
-              { icon: Video, title: th('service_2_title'), desc: th('service_2_desc') },
-              { icon: Glasses, title: th('service_3_title'), desc: th('service_3_desc') },
-            ].map((service, i) => (
-              <motion.div 
-                key={i} 
-                variants={fadeUp}
-                whileHover={{ y: -15, scale: 1.03, rotateX: 5, rotateY: 5 }}
-                transition={{ type: "spring", stiffness: 300 }}
-                className="group relative overflow-hidden rounded-[2rem] bg-card p-10 shadow-sm border border-border transition-all hover:shadow-2xl"
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="absolute top-0 right-0 p-8 opacity-0 group-hover:opacity-10 transition-all duration-500 transform group-hover:scale-150">
-                  <service.icon className="w-40 h-40 text-primary" />
-                </div>
-                <div className="relative z-10 mb-8 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-110">
-                  <service.icon className="h-8 w-8" />
-                </div>
-                <h3 className="relative z-10 mb-4 text-2xl font-bold text-foreground">{service.title}</h3>
-                <p className="relative z-10 text-muted-foreground leading-relaxed text-lg">{service.desc}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+      {services.length > 0 ? (
+        <section className="py-32 relative z-10">
+          <div className="container mx-auto px-6">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center mb-20">
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">{th('services_title')}</h2>
+              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">{th('services_subtitle')}</p>
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={staggerContainer}
+              className="grid gap-8 md:grid-cols-3"
+            >
+              {services.map((service) => {
+                const Icon = resolveSectionIcon(service.icon);
+                return (
+                  <motion.div
+                    key={service.id}
+                    variants={fadeUp}
+                    whileHover={{ y: -15, scale: 1.03, rotateX: 5, rotateY: 5 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                    className="group relative overflow-hidden rounded-[2rem] bg-card p-10 shadow-sm border border-border transition-all hover:shadow-2xl"
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    <div className="absolute top-0 right-0 p-8 opacity-0 group-hover:opacity-10 transition-all duration-500 transform group-hover:scale-150">
+                      <Icon className="w-40 h-40 text-primary" />
+                    </div>
+                    <div className="relative z-10 mb-8 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-110">
+                      <Icon className="h-8 w-8" />
+                    </div>
+                    <h3 className="relative z-10 mb-4 text-2xl font-bold text-foreground">
+                      {locale === 'ar' ? service.titleAr : service.titleEn || service.titleAr}
+                    </h3>
+                    <p className="relative z-10 text-muted-foreground leading-relaxed text-lg">
+                      {locale === 'ar' ? service.descAr : service.descEn || service.descAr}
+                    </p>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
+          </div>
+        </section>
+      ) : null}
 
       {/* Team Section */}
       <section className="py-32 bg-muted/20 relative z-10">

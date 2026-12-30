@@ -1,11 +1,13 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import { motion } from 'framer-motion';
-import { Target, Eye, Rocket } from 'lucide-react';
+import { resolveSectionIcon } from '@/lib/icon-map';
+import type { SectionItemDTO } from '@/lib/sections';
 
-export default function AboutClient() {
+export default function AboutClient({ items = [] }: { items?: SectionItemDTO[] }) {
   const t = useTranslations('About');
+  const locale = useLocale();
 
   return (
     <div className="container mx-auto px-6 py-24">
@@ -20,26 +22,29 @@ export default function AboutClient() {
       </motion.div>
 
       <div className="grid md:grid-cols-3 gap-8">
-        {[
-          { icon: Rocket, title: t('story_title'), desc: t('story_desc') },
-          { icon: Eye, title: t('vision_title'), desc: t('vision_desc') },
-          { icon: Target, title: t('mission_title'), desc: t('mission_desc') },
-        ].map((item, i) => (
-          <motion.div 
-            key={i}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.2, duration: 0.6 }}
-            className="bg-card p-10 rounded-3xl shadow-sm border border-border"
-          >
-            <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary mb-6">
-              <item.icon className="h-7 w-7" />
-            </div>
-            <h2 className="text-2xl font-bold text-foreground mb-4">{item.title}</h2>
-            <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
-          </motion.div>
-        ))}
+        {items.map((item, i) => {
+          const Icon = resolveSectionIcon(item.icon);
+          return (
+            <motion.div 
+              key={item.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.2, duration: 0.6 }}
+              className="bg-card p-10 rounded-3xl shadow-sm border border-border"
+            >
+              <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary mb-6">
+                <Icon className="h-7 w-7" />
+              </div>
+              <h2 className="text-2xl font-bold text-foreground mb-4">
+                {locale === 'ar' ? item.titleAr : item.titleEn || item.titleAr}
+              </h2>
+              <p className="text-muted-foreground leading-relaxed">
+                {locale === 'ar' ? item.descAr : item.descEn || item.descAr}
+              </p>
+            </motion.div>
+          );
+        })}
       </div>
     </div>
   );
